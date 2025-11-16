@@ -200,10 +200,12 @@ for(i=0 ; i<nums.length; i++){
 if ( nums[i]%3 ===0 && nums[i]%5 ===0 ){
 fizzbuzz.push(nums[i])
 }
-else if (nums[i]%3 === 0){
+
+if (nums[i]%3 === 0){
 fizz.push(nums[i])
 }
-else if (nums[i]%5 === 0){
+
+ if (nums[i]%5 === 0){
 buzz.push(nums[i])
 }
 
@@ -239,3 +241,80 @@ const numArrays = [
 const numList =numArrays [numArrays.length-1]
 
 console.log('Exercise 13 result:', numList);
+
+
+/*
+Exercise 14: Accessing within nested arrays
+
+1) Retrieve the number `66` from the `numArrays` array. As part of this process
+   do not alter the original `numArrays` array.
+
+2) Assign it to a variable called `num`.
+
+Complete Exercise 14 in the space below:
+*/
+
+//one way:
+const num = numArrays[2][1]
+console.log('Exercise 14 result:', num)
+
+//another way:
+/*
+let num 
+for(i=0; i<numArrays.length;i++){
+if(numArrays[i].includes(66) )
+
+    num= 66
+    break
+
+}
+
+console.log('Exercise 14 result:', num)
+*/
+
+//////////////////////////////////////////////////////////////////////////////////////////
+
+/*
+Exercise 15: Nested array sum
+
+1) Use nested loops or `forEach()` methods to sum up all numbers within 
+   `numArrays` nested arrays.
+   
+2) Assign the sum to a variable called `total`.
+
+Hint: Be sure to declare and initialize the total variable before the iterations.
+
+Complete Exercise 15 in the space below:
+*/
+
+
+//nested loops
+
+let total=0
+
+for(i=0 ; i<numArrays.length ;i++){
+    for(j=0 ; j<numArrays[i].length ;j++){
+
+        total+=numArrays[i][j]
+    }
+
+
+}
+    
+
+console.log('Exercise 15 result:\n', total)
+
+
+/*
+//`forEach()` methods (one way):
+
+numArrays.forEach(num1=>{num1.forEach(num1=> {totall+=num1})})
+console.log('Exercise 15 result:\n', total);
+
+
+
+//`forEach()` methods (another way):
+
+numArrays.forEach(function (num1){num1.forEach(function (num1){totall+=num1})})
+console.log('Exercise 15 result:\n', total);
+*/
